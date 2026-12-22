@@ -7,15 +7,24 @@
 <body style="background-color: black;">
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
-    <canvas id="rcanvas" width="3000" height="3000"></canvas>
+    <canvas id="rcanvas"></canvas>
     <script>
-        var w = window.innerWidth;
-        var h = window.innerHeight;
+        const rcanvas = document.getElementById("rcanvas");
+        const ctx = rcanvas.getContext("2d");
+        function resizeCanvas() {
+            rcanvas.width = window.innerWidth;
+            rcanvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+
+        window.addEventListener("resize", resizeCanvas);
+
+        let w = rcanvas.width;
+        let h = rcanvas.height;
         const file = document.getElementById("file"); // file uploader
         file.style.color = "white"
         const audio = document.getElementById("audio"); // you play audio through this
-        const rcanvas = document.getElementById("rcanvas");
-        const ctx = rcanvas.getContext("2d"); // allows us to draw to the canvas
         file.onchange = () => { // makes the function run whenever you upload a file
             if (!file.files.length) return; // only run if a file was selected
 
@@ -44,6 +53,8 @@
             audioCtx.resume();
         };
         function draw() { // define a function called 'draw'
+            var w = rcanvas.width;
+            var h = rcanvas.height;
             analyzer.getByteFrequencyData(data);
 
             ctx.clearRect(0, 0, rcanvas.width, rcanvas.height); // clear any other rectangles
